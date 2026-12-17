@@ -11,8 +11,8 @@
 ## What Lovable manages
 
 Rules outside this block are the project's own. Change the pieces below in
-Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
-connected, `send_message` asks Lovable to do it; otherwise ask the user to
+Lovable, not by hand. With the [Lovable MCP](https://lovable.dev/mcp)
+connected, `send_message` asks the Lovable agent to do it; otherwise ask the user to
 use the editor.
 
 - **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
@@ -22,9 +22,13 @@ use the editor.
 - **AI gateway.** Keep model calls on Lovable's gateway, and keep
   `LOVABLE_API_KEY` out of browser code.
 - **Connectors.** Lovable provides native connectors. `list_connectors` shows
-  which are enabled; `get_connector_setup_url` only returns the dashboard link. When a
-  connector is enabled, calls go through the connector gateway and need
-  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
-  own key and store it in Secrets.
+  which are enabled, and `get_connector_setup_url` only returns the dashboard
+  link. When a connector is enabled, calls go through the connector gateway
+  and need `LOVABLE_API_KEY` in the connector's settings. When Lovable does
+  not provide a connector for a service the user runs elsewhere, users can bring
+  their own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep all customer data and reservation behavior in local TypeScript mock modules and React state; this is a frontend-only prototype, so no server functions, APIs, authentication services, databases, or environment variables.
+- Keep route files limited to page composition and metadata; put reusable brand UI in `src/components/` and inventory/ranking rules beside their local mock data so the five customer flows share one implementation.
