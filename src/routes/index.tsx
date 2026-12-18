@@ -31,7 +31,7 @@ function HomePage() {
   return (
     <div className="pb-28">
       <section className="relative h-[510px] overflow-hidden bg-forest-deep text-primary-foreground">
-        <img src={storeImages.hero} alt="Cover 德扑酒馆绿呢牌桌与复古酒吧实景" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
+        <img src={storeImages.hero} alt="Cover 德扑酒馆绿呢牌桌与复古酒吧实景" width={1152} height={1440} className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
         <div className="hero-vignette absolute inset-0" />
         <header className="relative z-10 flex items-center justify-between px-5 pt-5">
           <div className="flex items-center gap-3">
@@ -84,7 +84,7 @@ function HomePage() {
         <SectionTitle eyebrow="UPCOMING EVENTS" title="近期好局" action={<span className="text-[10px] text-muted-foreground">共 {activities.length} 场</span>} />
         <Link to="/activities/$activityId" params={{ activityId: featured.id }} className="group block overflow-hidden rounded-2xl bg-forest-deep text-primary-foreground shadow-card">
           <div className="relative h-[210px] overflow-hidden">
-            <img src={storeImages.championship} alt="冬夜冠军赛牌桌、奖杯与威士忌" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+            <img src={storeImages.championship} alt="冬夜冠军赛牌桌、奖杯与威士忌" width={1472} height={1104} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
             <div className="absolute inset-0 bg-linear-to-t from-forest-deep via-transparent to-transparent" />
             <span className="absolute left-4 top-4 rounded-full bg-gold px-3 py-1.5 text-[10px] font-bold tracking-wider text-forest-deep">{featured.tag}</span>
             <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between">
@@ -142,7 +142,7 @@ function HomePage() {
 
       <Dialog open={menuOpen} onOpenChange={setMenuOpen}>
         <DialogContent className="modal-panel max-h-[88vh] overflow-y-auto rounded-3xl border-gold/25 bg-background p-0">
-          <div className="relative h-44"><img src={storeImages.cocktails} alt="Cover 精选鸡尾酒" className="h-full w-full object-cover" /><div className="absolute inset-0 bg-linear-to-t from-forest-deep/90 to-transparent" /><div className="absolute bottom-5 left-6 text-primary-foreground"><p className="text-[9px] tracking-[0.25em] text-gold">COVER BAR SELECTION</p><h2 className="mt-1 font-display text-2xl">今晚，喝哪一手？</h2></div></div>
+          <div className="relative h-44"><img src={storeImages.cocktails} alt="Cover 精选鸡尾酒" width={1472} height={1104} className="h-full w-full object-cover" /><div className="absolute inset-0 bg-linear-to-t from-forest-deep/90 to-transparent" /><div className="absolute bottom-5 left-6 text-primary-foreground"><p className="text-[9px] tracking-[0.25em] text-gold">COVER BAR SELECTION</p><h2 className="mt-1 font-display text-2xl">今晚，喝哪一手？</h2></div></div>
           <DialogHeader className="sr-only"><DialogTitle>Cover 精选酒单</DialogTitle><DialogDescription>到店扫码点单，以下价格为演示内容。</DialogDescription></DialogHeader>
           <div className="space-y-1 px-5 pb-6 pt-2">
             {drinks.map((drink, index) => (
